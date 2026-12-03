@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans KR', sans-serif;
+  --breakpoint-md: 50rem;
+  --color-ink: #30271d;
+  --color-accent: #b94b14;
+}
+
+.app-shell {
+  max-width: 460px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: #faf8f4;
+}
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: env(safe-area-inset-top) 16px 0;
+  background: white;
+  border-bottom: 1px solid #e9e3d9;
+}
+.app-content {
+  padding: 20px 14px calc(92px + env(safe-area-inset-bottom));
+}
+.app-nav {
+  position: fixed;
+  z-index: 3;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 460px);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid #e9e3d9;
+}
+.app-nav button {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 10px;
+  color: #475569;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.app-nav [aria-current="page"] {
+  background: #ffedbf;
+  color: #754719;
+  font-weight: 700;
+}
+.forecast-list table,
+.forecast-list tbody { display: block; }
+.forecast-list thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.forecast-list tr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 16px;
+}
+.forecast-list td { padding: 0; }
+.forecast-list td:nth-child(2) { grid-column: span 2; justify-self: end; }
+.forecast-list td[data-label]::before {
+  content: attr(data-label);
+  display: block;
+  color: #475569;
+  font-size: .75rem;
+}
+.forecast-list td:last-child { grid-column: 1 / -1; }
+.forecast-list td:last-child:not(:has(.rounded-full)) { display: none; }
+
+@media (min-width: 461px) {
+  .app-shell {
+    border-inline: 1px solid #e9e3d9;
+    box-shadow: 0 0 36px #68441614;
+  }
+}
